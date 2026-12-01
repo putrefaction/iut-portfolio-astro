@@ -19,6 +19,10 @@ Pour l'installer : https://nodejs.org (version LTS).
 version que votre ordinateur. Si `.node-version` apparaît modifié dans git,
 commitez-le.
 
+Vous travaillez sur deux ordinateurs avec des versions de Node différentes et
+`git pull` refuse à cause de `.node-version` ? Lancez
+`git checkout -- .node-version`, puis recommencez le `git pull`.
+
 ## Structure
 
 ```text
@@ -108,9 +112,11 @@ N'écrivez jamais vos accès dans un fichier du projet.
 - Automatiquement : à chaque push sur `main`.
 - À la main : onglet **Actions → Déploiement FTP → Run workflow**.
 
-Tant que la configuration est incomplète, le site est quand même construit (ce
-qui vérifie qu'il compile), mais il n'est pas envoyé : un message « Déploiement
-ignoré » dans l'onglet Actions indique ce qui manque.
+Tant qu'aucun accès n'est renseigné, le site est quand même construit (ce qui
+vérifie qu'il compile), mais il n'est pas envoyé : un message « Déploiement
+ignoré » s'affiche dans l'onglet Actions. Si la configuration n'est faite qu'à
+moitié (un secret oublié, `FTP_REMOTE_DIR` créé dans l'onglet Secrets au lieu de
+Variables…), le déploiement échoue et indique ce qu'il faut corriger.
 
 ## Documentation
 
