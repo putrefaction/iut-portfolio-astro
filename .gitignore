@@ -22,3 +22,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# lockfiles (non versionnés : les étudiants utilisent des configs différentes)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
