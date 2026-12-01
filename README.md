@@ -9,9 +9,22 @@ npm run dev
 
 Le site est alors disponible sur http://localhost:4321
 
+## Version de Node
+
+Il faut **Node 22 minimum** (22, 24 et les versions suivantes conviennent).
+Pour l'installer : https://nodejs.org (version LTS).
+
+À chaque `npm install`, votre version de Node est écrite dans le fichier
+`.node-version`. Le déploiement s'en sert pour construire le site avec la même
+version que votre ordinateur. Si `.node-version` apparaît modifié dans git,
+commitez-le.
+
 ## Structure
 
 ```text
+.node-version                # Votre version de Node (mise à jour par npm install)
+scripts/
+└── write-node-version.mjs   # Écrit .node-version après chaque npm install
 src/
 ├── database/
 │   └── projects.json        # Les données de vos projets
