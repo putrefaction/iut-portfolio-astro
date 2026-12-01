@@ -1,13 +1,20 @@
 @import "tailwindcss";
 
+/*
+ * Styles par défaut des balises HTML.
+ * Ils doivent être placés dans @layer base : sinon ils passent AVANT les classes
+ * Tailwind (qui sont dans @layer utilities) et les classes ajoutées dans le HTML
+ * (ex : class="text-red-500" sur un <a>) n'ont aucun effet.
+ */
+@layer base {
+    a {
+        color: blue;
+    }
+    a:hover {
+        text-decoration: underline;
+    }
 
-a {
-    color: blue;
-}
-a:hover {
-    text-decoration: underline;
-}
-
-button {
-    @apply p-1 m-1 border-1
+    button {
+        @apply p-1 m-1 border-1;
+    }
 }
